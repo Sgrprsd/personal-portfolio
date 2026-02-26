@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Theme tokens ─────────────────────────────────────────────────── */
+@layer base {
+  :root,
+  .dark {
+    --bg: #0a0a0a;
+    --bg-elevated: #111111;
+    --bg-subtle: #161616;
+    --border: #1e1e1e;
+    --fg: #fafafa;
+    --fg-muted: rgba(250, 250, 250, 0.45);
+    --fg-faint: rgba(250, 250, 250, 0.25);
+    --scrollbar-track: #0a0a0a;
+    --scrollbar-thumb: #2a2a2a;
+  }
+
+  .light {
+    --bg: #fafafa;
+    --bg-elevated: #ffffff;
+    --bg-subtle: #f3f4f6;
+    --border: #e5e7eb;
+    --fg: #0a0a0a;
+    --fg-muted: rgba(10, 10, 10, 0.55);
+    --fg-faint: rgba(10, 10, 10, 0.3);
+    --scrollbar-track: #f3f4f6;
+    --scrollbar-thumb: #d1d5db;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Smooth theme transition — applied after initial paint via JS */
+  html.theme-ready,
+  html.theme-ready * {
+    transition:
+      color 250ms ease,
+      background-color 250ms ease,
+      border-color 250ms ease;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: "DM Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #0066ff;
+    color: white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 3px;
+  }
+}
+
+/* ─── Utilities ─────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Semantic shortcuts using CSS vars */
+  .bg-page {
+    background-color: var(--bg);
+  }
+  .bg-card {
+    background-color: var(--bg-elevated);
+  }
+  .bg-card-subtle {
+    background-color: var(--bg-subtle);
+  }
+  .border-theme {
+    border-color: var(--border);
+  }
+  .text-primary {
+    color: var(--fg);
+  }
+  .text-muted {
+    color: var(--fg-muted);
+  }
+  .text-faint {
+    color: var(--fg-faint);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, var(--fg) 0%, var(--fg-muted) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .accent-gradient {
+    background: linear-gradient(135deg, #0066ff 0%, #0044bb 100%);
+  }
+  .grid-line {
+    background-image:
+      linear-gradient(rgba(128, 128, 128, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(128, 128, 128, 0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+}
